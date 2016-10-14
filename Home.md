@@ -44,3 +44,19 @@ ec2-user@ec2-54-175-29-96.compute-1.amazonaws.com
 ip-172-31-5-29.ec2.internal
 ec2-user@ec2-54-88-10-22.compute-1.amazonaws.com
 
+sudo su -
+
+Connect to a host in the cluster that includes the HDFS client.
+
+Switch to the hdfs system account user.
+
+su - hdfs
+
+Using the HDFS client, make an HDFS directory for the user. For example, if your username is admin, you would create the following directory.
+
+hadoop fs -mkdir /user/admin
+
+Set the ownership on the newly created directory. For example, if your username is admin, you would make that user the directory owner.
+
+hadoop fs -chown admin:hadoop /user/admin
+
